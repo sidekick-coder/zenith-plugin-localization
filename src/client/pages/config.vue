@@ -109,20 +109,26 @@ onMounted(loadLocales)
                     :hint="$t('The default locale for the application.')"
                     :options="locales"
                 />
-                <FormAutocomplete
-                    name="locale_fallback"
-                    label-key="name"
-                    value-key="code"
-                    description-key="code"
-                    :label="$t('Fallback locale')"
-                    :disabled="loading || saving"
-                    :hint="$t('Fallback to this locale if the entry is not found in the selected locale.')"
-                    :options="locales"
-                />
+                <!-- <FormAutocomplete -->
+                <!--     name="locale_fallback" -->
+                <!--     label-key="name" -->
+                <!--     value-key="code" -->
+                <!--     description-key="code" -->
+                <!--     :label="$t('Fallback locale')" -->
+                <!--     :disabled="loading || saving" -->
+                <!--     :hint="$t('Fallback to this locale if the entry is not found in the selected locale.')" -->
+                <!--     :options="locales" -->
+                <!-- /> -->
                 <FormSwitch
                     name="debug"
                     :label="$t('Debug')"
                     :hint="$t('Enable debug logs')"
+                    :disabled="loading || saving"
+                />
+                <FormSwitch
+                    name="report_missing_keys"
+                    :label="$t('Report missing keys')"
+                    :hint="$t('Log missing translation keys as warnings')"
                     :disabled="loading || saving"
                 />
             </CardContent>

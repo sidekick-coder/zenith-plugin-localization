@@ -9,6 +9,7 @@ export interface Locale {
 export interface LocalizationServiceOptions {
     locale?: string
     debug?: boolean
+    reportMissingKeys?: boolean
     logger?: LoggerService
 }
 
@@ -23,6 +24,7 @@ export default class LocalizationService {
 
     public locale: string
     public debug: boolean = false
+    public reportMissingKeys: boolean = false
     public logger: LoggerService
 
     public locales: Locale[]
@@ -31,6 +33,7 @@ export default class LocalizationService {
     constructor(data: LocalizationServiceOptions = {}) {
         this.locale = data.locale || 'en'
         this.debug = data.debug || false
+        this.reportMissingKeys = data.reportMissingKeys || false
         this.logger = data.logger || new LoggerService()
         this.locales = []
         this.entries = {}
@@ -108,8 +111,8 @@ export default class LocalizationService {
     public translate(key: string, args: any = {}): string {
         const entry = this.entries[key]
 
-        if (!entry && this.debug) {
-            this.logger.debug(`missing translation for key "${key}"`, {
+        if (!entry && this.reportMissingKeys) {
+            this.logger.warn(`missing translation for key "${key}"`, {
                 key,
                 locale: this.locale
             })

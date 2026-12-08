@@ -5,6 +5,7 @@ import LocalizationService from '#server/services/LocalizationService.ts'
 export default defineListener('plugins:loaded', async () => {
     const localization = new LocalizationService({
         debug: config.getOne(['localization.debug', 'app.debug'], false),
+        reportMissingKeys: config.get('localization.report_missing_keys', false),
         logger: logger.child({ label: 'localization' }),
         locale: config.get('localization.locale', 'en'),
     })
