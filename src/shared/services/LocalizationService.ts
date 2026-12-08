@@ -12,6 +12,12 @@ export interface LocalizationServiceOptions {
     logger?: LoggerService
 }
 
+export interface DateOptions {
+    hours?: boolean
+    minutes?: boolean
+    seconds?: boolean
+}
+
 export default class LocalizationService {
     public static __container_key = 'LocalizationService'
 
@@ -70,6 +76,12 @@ export default class LocalizationService {
         }
     }
 
+    /**
+     * Parse a translation string with arguments.
+     * @param payload The translation string to parse.
+     * @param args The arguments to replace in the translation string.
+     * @returns The parsed translation string.
+     */
     public parse(payload: string, args: any = {}): string {
         let translation = payload
 
@@ -84,7 +96,16 @@ export default class LocalizationService {
         return translation
     }
 
-    public t(key: string, args: any = {}): string {
+    /**
+     * Translate a key to the current locale.
+     * @param key The key to translate.
+     * @param args The arguments to replace in the translation string.
+     * @example
+     * const greeting = localization.translate('Hello, :name', { name: 'John' })
+     * console.log(greeting) // "Hello, John!"
+     * @returns The translated string.
+     */
+    public translate(key: string, args: any = {}): string {
         const entry = this.entries[key]
 
         if (!entry && this.debug) {
@@ -99,26 +120,42 @@ export default class LocalizationService {
         return this.parse(entry || key, args)
     }
 
-    public date(data: string | number | Date) {
+
+    /**
+     * Format a date to the current locale.
+     * @param data The date to format.
+     * @returns The formatted date string.
+     */
+    public date(data: string | number | Date, options: DateOptions = {}) {
         const date = new Date(data)
 
-        return date.toLocaleDateString(this.locale, {
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit'
-        })
-    }
-
-    public datetime(data: string | number | Date) {
-        const date = new Date(data)
-
-        return date.toLocaleString(this.locale, {
+        const opt: Intl.DateTimeFormatOptions = {
             year: 'numeric',
             month: '2-digit',
             day: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit',
-        })
+        }
+
+        if (options.hours) {
+            opt.hour = '2-digit'
+        }
+
+        if (options.minutes) {
+            opt.minute = '2-digit'
+        }
+
+        if (options.seconds) {
+            opt.second = '2-digit'
+        }
+
+        return date.toLocaleDateString(this.locale, opt)
+    }
+
+    public t: LocalizationService['translate'] = (...args) => {
+        return this.translate(...args)
+    }
+
+    public d: LocalizationService['date'] = (...args) => {
+        return this.date(...args)
     }
 
     public listLocales() {

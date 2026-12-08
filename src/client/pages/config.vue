@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, FormSwitch, FormTextField, PageTitle, PageSubtitle, ZBtn, ZIcon, FormAutocomplete } from '@sidekick-coder/zenith-kit/components'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, FormSwitch, PageTitle, PageSubtitle, ZBtn, ZIcon, FormAutocomplete } from '@sidekick-coder/zenith-kit/components'
 import { fetcher, toast, toastErrorBag, useForm } from '@sidekick-coder/zenith-kit/client'
 import { configSchema } from '#shared/schemas/configSchema.ts'
 import type { Locale } from '#shared/services/LocalizationService.ts'
+import { $t } from '#client/facades/localization.ts'
 
 const loading = ref(false)
 const saving = ref(false)

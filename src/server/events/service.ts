@@ -1,4 +1,4 @@
-import { defineListener } from '@sidekick-coder/zenith-kit/client'
+import { defineListener } from '@sidekick-coder/zenith-kit/server'
 import { config, container, emmitter, logger } from '@sidekick-coder/zenith-kit/server'
 import LocalizationService from '#server/services/LocalizationService.ts'
 
