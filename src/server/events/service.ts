@@ -5,7 +5,8 @@ import LocalizationService from '#server/services/LocalizationService.ts'
 export default defineListener('plugins:loaded', async () => {
     const localization = new LocalizationService({
         debug: config.getOne(['localization.debug', 'app.debug'], false),
-        logger: logger.child({ label: 'localization' })
+        logger: logger.child({ label: 'localization' }),
+        locale: config.get('localization.locale', 'en'),
     })
 
     container.set(LocalizationService, localization)
@@ -13,4 +14,6 @@ export default defineListener('plugins:loaded', async () => {
     await emmitter.emitAndWait('localization:registered', { localization })
 
     await localization.load()
+
+    localization.setLocale(config.get('localization.locale', 'en'))
 })

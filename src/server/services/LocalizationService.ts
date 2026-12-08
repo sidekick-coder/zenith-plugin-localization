@@ -4,15 +4,9 @@ import { emmitter, readAndParse } from '@sidekick-coder/zenith-kit/server'
 import fg from 'fast-glob'
 import BaseService from '#shared/services/LocalizationService.ts'
 
-export interface Locale {
-    code: string
-    entries: Record<string, string>
-}
-
 export interface LocalizationSource {
     id: string
     directory: string
-    locales: Record<string, Locale>
     extensions?: ('json' | 'yml' | 'yaml')[]
 }
 
@@ -23,7 +17,6 @@ export default class LocalizationService extends BaseService {
         this.sources.push({
             id: source.id,
             directory: source.directory,
-            locales: {},
             extensions: source.extensions || ['json', 'yml', 'yaml']
         })
     }
@@ -38,8 +31,6 @@ export default class LocalizationService extends BaseService {
         })
 
         const schema = validator.create(v => v.record(v.string(), v.string()))
-
-        const locales: Record<string, Locale> = {}
 
         for (const file of files) {
             const code = path.basename(file, path.extname(file))
@@ -57,27 +48,16 @@ export default class LocalizationService extends BaseService {
                 continue
             }
 
-            locales[code] = {
+            this.addLocale({
                 code,
+                source: source.id,
                 entries: validatedEntries
-            }
+            })
 
-            if (this.debug) {
-                this.logger.debug('loaded locale', {
-                    source: source.id,
-                    filename: file,
-                    code,
-                    length: Object.keys(validatedEntries).length
-                })
-            }
         }
-
-        source.locales = locales
     }
 
     public async load() {
-
-
         for (const source of this.sources) {
             await this.loadSource(source)
         }
